@@ -1,0 +1,104 @@
+# Racing Hydrofoil Electric Boat Configuration
+# High-performance configuration for racing applications
+
+name: "RacingHydrofoil"
+
+# Mass properties - lightweight construction
+mass: 180.0  # Total mass [kg]
+cg_position: [0.0, 0.0, 0.05]
+inertia: [25.0, 100.0, 100.0]
+
+# Hull geometry - narrow, low drag
+hull:
+  length: 3.5
+  beam: 0.9
+  draft: 0.20
+  displacement: 0.18
+  wetted_area: 4.0
+  lcb: 0.1
+  deadrise_angle: 25.0
+
+# Front foil - high aspect ratio for efficiency
+front_foil:
+  geometry:
+    span: 1.2
+    chord: 0.12
+    thickness_ratio: 0.10
+    camber: 0.025
+    sweep_angle: 0.05
+  position: [1.2, 0.0, -0.5]
+  type: "t-foil"
+  cl_alpha: 6.28
+  cd0: 0.006
+  cl_max: 1.3
+
+# Rear foil
+rear_foil:
+  geometry:
+    span: 0.7
+    chord: 0.10
+    thickness_ratio: 0.09
+    camber: 0.015
+    sweep_angle: 0.0
+  position: [-1.4, 0.0, -0.4]
+  type: "t-foil"
+  cl_alpha: 6.28
+  cd0: 0.006
+  cl_max: 1.1
+
+# High-performance battery
+battery:
+  capacity_ah: 60.0
+  nominal_voltage: 72.0
+  cells_series: 20
+  cells_parallel: 1
+  internal_resistance: 0.03
+  max_discharge_rate: 5.0
+
+# Powerful motor
+motor:
+  max_power: 15000
+  max_torque: 50
+  max_rpm: 5000
+  nominal_voltage: 72
+  peak_efficiency: 0.96
+
+# Racing propeller
+propeller:
+  diameter: 0.22
+  pitch: 0.35
+  num_blades: 2
+  blade_area_ratio: 0.4
+
+gear_ratio: 1.5
+
+# Aggressive flight control
+flight_control:
+  target_height: 0.6
+  target_pitch: 0.02  # Slight nose up
+  target_roll: 0.0
+
+  height_gains:
+    kp: 8.0
+    ki: 1.5
+    kd: 3.0
+
+  pitch_gains:
+    kp: 15.0
+    ki: 3.0
+    kd: 4.0
+
+  roll_gains:
+    kp: 12.0
+    ki: 2.0
+    kd: 3.5
+
+  max_front_foil_angle: 0.35
+  max_rear_foil_angle: 0.35
+  max_aileron_angle: 0.26
+
+  takeoff_speed: 6.0
+  landing_speed: 5.0
+
+water_density: 1025.0
+water_temperature: 18.0

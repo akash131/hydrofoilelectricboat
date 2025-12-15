@@ -1,0 +1,106 @@
+# Default Hydrofoil Electric Boat Configuration
+# This configuration represents a small personal hydrofoil boat
+
+name: "DefaultHydrofoil"
+
+# Mass properties
+mass: 300.0  # Total mass [kg]
+cg_position: [0.0, 0.0, 0.1]  # Center of gravity [x, y, z] [m]
+inertia: [50.0, 200.0, 200.0]  # Moments of inertia [Ixx, Iyy, Izz] [kg·m²]
+
+# Hull geometry
+hull:
+  length: 4.0  # Length overall [m]
+  beam: 1.2  # Maximum beam [m]
+  draft: 0.25  # Design draft [m]
+  displacement: 0.3  # Displacement volume [m³]
+  wetted_area: 6.0  # Wetted surface area [m²]
+  lcb: 0.0  # Longitudinal center of buoyancy [m]
+  deadrise_angle: 22.0  # Deadrise angle at transom [deg]
+
+# Front foil (main lifting foil)
+front_foil:
+  geometry:
+    span: 1.0  # Foil span [m]
+    chord: 0.15  # Chord length [m]
+    thickness_ratio: 0.12  # Thickness/chord ratio
+    camber: 0.02  # Maximum camber / chord
+    sweep_angle: 0.0  # Sweep angle [rad]
+  position: [1.5, 0.0, -0.4]  # Position relative to CG [m]
+  type: "t-foil"  # Foil type: "standard", "t-foil", "surface-piercing"
+  cl_alpha: 6.28  # Lift curve slope [1/rad]
+  cd0: 0.008  # Zero-lift drag coefficient
+  cl_max: 1.2  # Maximum lift coefficient
+
+# Rear foil (stabilizer)
+rear_foil:
+  geometry:
+    span: 0.8  # Foil span [m]
+    chord: 0.12  # Chord length [m]
+    thickness_ratio: 0.10  # Thickness/chord ratio
+    camber: 0.015  # Maximum camber / chord
+    sweep_angle: 0.0  # Sweep angle [rad]
+  position: [-1.5, 0.0, -0.35]  # Position relative to CG [m]
+  type: "t-foil"
+  cl_alpha: 6.28
+  cd0: 0.008
+  cl_max: 1.0
+
+# Battery pack
+battery:
+  capacity_ah: 80.0  # Capacity [Ah]
+  nominal_voltage: 48.0  # Nominal voltage [V]
+  cells_series: 13  # Number of cells in series
+  cells_parallel: 1  # Number of cells in parallel
+  internal_resistance: 0.05  # Internal resistance [Ω]
+  max_discharge_rate: 3.0  # Maximum C-rate
+
+# Electric motor
+motor:
+  max_power: 8000  # Maximum power [W]
+  max_torque: 40  # Maximum torque [N·m]
+  max_rpm: 4000  # Maximum speed [RPM]
+  nominal_voltage: 48  # Nominal voltage [V]
+  peak_efficiency: 0.95  # Peak efficiency
+
+# Propeller
+propeller:
+  diameter: 0.25  # Propeller diameter [m]
+  pitch: 0.30  # Propeller pitch [m]
+  num_blades: 3  # Number of blades
+  blade_area_ratio: 0.5  # Expanded blade area ratio
+
+# Drivetrain
+gear_ratio: 2.0  # Motor to propeller gear ratio
+
+# Flight control system
+flight_control:
+  target_height: 0.5  # Target ride height [m]
+  target_pitch: 0.0  # Target pitch angle [rad]
+  target_roll: 0.0  # Target roll angle [rad]
+
+  height_gains:
+    kp: 5.0
+    ki: 1.0
+    kd: 2.0
+
+  pitch_gains:
+    kp: 10.0
+    ki: 2.0
+    kd: 3.0
+
+  roll_gains:
+    kp: 8.0
+    ki: 1.5
+    kd: 2.5
+
+  max_front_foil_angle: 0.26  # ~15 degrees [rad]
+  max_rear_foil_angle: 0.26
+  max_aileron_angle: 0.17  # ~10 degrees [rad]
+
+  takeoff_speed: 5.0  # Speed to initiate foiling [m/s]
+  landing_speed: 4.0  # Speed to end foiling [m/s]
+
+# Environment
+water_density: 1025.0  # Water density [kg/m³] (seawater)
+water_temperature: 15.0  # Water temperature [°C]
