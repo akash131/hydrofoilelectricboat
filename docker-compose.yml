@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Main simulation server
+  hydrofoil-api:
+    build: .
+    container_name: hydrofoil-api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    environment:
+      - HYDROFOIL_LOG_DIR=/app/logs
+      - HYDROFOIL_DATA_DIR=/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Telemetry collector (optional)
+  telemetry:
+    build: .
+    container_name: hydrofoil-telemetry
+    command: python -c "from hydrofoil.telemetry.streaming import TelemetryStreamer; import time; s=TelemetryStreamer(); s.start_tcp_server(); print('Telemetry server started'); time.sleep(999999)"
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      - hydrofoil-api
+    restart: unless-stopped
+
+  # Web dashboard (served by nginx for production)
+  dashboard:
+    image: nginx:alpine
+    container_name: hydrofoil-dashboard
+    ports:
+      - "8080:80"
+    volumes:
+      - ./static:/usr/share/nginx/html:ro
+    depends_on:
+      - hydrofoil-api
+    restart: unless-stopped
+
+volumes:
+  logs:
+  data:
+
+networks:
+  default:
+    name: hydrofoil-network
